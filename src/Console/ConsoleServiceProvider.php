@@ -82,6 +82,30 @@ class ConsoleServiceProvider extends ServiceProvider
         'SeederMake' => 'command.seeder.make',
     ];
 
+    public function boot(){
+
+
+        $commands = [
+            'ModelGenerateCommand',
+            'ProviderGenerateCommand',
+            'ConsoleGenerateCommand',
+            'ControllerGenerateCommand',
+            'MiddlewareGenerateCommand',
+            'JobGenerateCommand',
+            'EventGenerateCommand',
+            'ListenerGenerateCommand',
+            'ObserverGenerateCommand',
+            'ResourceGenerateCommand',
+            'RuleGenerateCommand',
+        ];
+
+        // register commands
+        if ($this->app->runningInConsole()) {
+            $this->commands(collect($commands)->map(function ($name) {
+                return '\\Laravel\\Lumen\\Console\\Commands\\' . $name;
+            })->toArray());
+        }
+    }
     /**
      * Register the service provider.
      *
