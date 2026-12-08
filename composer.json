@@ -10,7 +10,7 @@
         }
     ],
     "require": {
-        "php": "^8.6",
+        "php": "^8.5",
         "composer-runtime-api": "^2.2",
         "illuminate/auth": "^13.0",
         "illuminate/broadcasting": "^13.0",
