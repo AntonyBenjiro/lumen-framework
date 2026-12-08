@@ -33,6 +33,14 @@ class KernelTest extends \Laravel\Lumen\Testing\TestCase
         return $app;
     }
 
+    protected function tearDown(): void
+    {
+        parent::tearDown();
+
+        restore_error_handler();
+        restore_exception_handler();
+    }
+
     public function testItCanRerouteToSymfonyEvent()
     {
         $this->expectsEvents([CommandStarting::class, CommandFinished::class]);

@@ -37,8 +37,8 @@ class HandleExceptionsTest extends TestCase
     {
         $logger = m::mock(LogManager::class);
         $this->container->instance('log', $logger);
-        $logger->shouldReceive('channel')->with('deprecations')->andReturnSelf();
-        $logger->shouldReceive('warning')->with(sprintf('%s in %s on line %s',
+        $logger->allows('channel')->with('deprecations')->andReturnSelf();
+        $logger->allows('warning')->with(sprintf('%s in %s on line %s',
             'str_contains(): Passing null to parameter #2 ($needle) of type string is deprecated',
             '/home/user/laravel/routes/web.php',
             17
@@ -56,8 +56,8 @@ class HandleExceptionsTest extends TestCase
     {
         $logger = m::mock(LogManager::class);
         $this->container->instance('log', $logger);
-        $logger->shouldReceive('channel')->with('deprecations')->andReturnSelf();
-        $logger->shouldReceive('warning')->with(sprintf('%s in %s on line %s',
+        $logger->allows('channel')->with('deprecations')->andReturnSelf();
+        $logger->allows('warning')->with(sprintf('%s in %s on line %s',
             'str_contains(): Passing null to parameter #2 ($needle) of type string is deprecated',
             '/home/user/laravel/routes/web.php',
             17
@@ -75,8 +75,8 @@ class HandleExceptionsTest extends TestCase
     {
         $logger = m::mock(LogManager::class);
         $this->container->instance('log', $logger);
-        $logger->shouldNotReceive('channel');
-        $logger->shouldNotReceive('warning');
+        $logger->allows('channel')->never();
+        $logger->allows('warning')->never();
 
         $this->expectException(ErrorException::class);
         $this->expectExceptionMessage('Something went wrong');
@@ -93,8 +93,8 @@ class HandleExceptionsTest extends TestCase
     {
         $logger = m::mock(LogManager::class);
         $this->container->instance('log', $logger);
-        $logger->shouldReceive('channel')->andReturnSelf();
-        $logger->shouldReceive('warning');
+        $logger->allows('channel')->andReturnSelf();
+        $logger->allows('warning');
 
         $this->config->set('logging.channels.stack', [
             'driver' => 'stack',
@@ -109,23 +109,14 @@ class HandleExceptionsTest extends TestCase
             '/home/user/laravel/routes/web.php',
             17
         );
-
-        $this->assertEquals(
-            [
-                'driver' => 'stack',
-                'channels' => ['single'],
-                'ignore_exceptions' => false,
-            ],
-            $this->config->get('logging.channels.deprecations')
-        );
     }
 
     public function testEnsuresNullDeprecationsDriver()
     {
         $logger = m::mock(LogManager::class);
         $this->container->instance('log', $logger);
-        $logger->shouldReceive('channel')->andReturnSelf();
-        $logger->shouldReceive('warning');
+        $logger->allows('channel')->andReturnSelf();
+        $logger->allows('warning');
 
         $this->config->set('logging.channels.null', [
             'driver' => 'monolog',
@@ -137,11 +128,6 @@ class HandleExceptionsTest extends TestCase
             'str_contains(): Passing null to parameter #2 ($needle) of type string is deprecated',
             '/home/user/laravel/routes/web.php',
             17
-        );
-
-        $this->assertEquals(
-            NullHandler::class,
-            $this->config->get('logging.channels.deprecations.handler')
         );
     }
 

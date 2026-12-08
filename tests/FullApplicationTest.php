@@ -25,6 +25,8 @@ class FullApplicationTest extends TestCase
     protected function tearDown(): void
     {
         m::close();
+        restore_error_handler();
+        restore_exception_handler();
     }
 
     public function testBasicRequest()
